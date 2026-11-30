@@ -4,6 +4,7 @@ import { CreatorCredit } from '../components/HomeScreen'
 import { MusicSlot } from '../components/MusicPlayer'
 import { BOSSES, DASH, DIFFICULTY, ENDLESS_BOSS, FIGHT, PLAYER } from './config'
 import type { Summary } from './engine'
+import { HomeShowdown } from './HomeShowdown'
 import { KoboiGame } from './KoboiGame'
 import { updateSettings, useSettings } from './settings'
 import { playEvents, unlockAudio } from './sfx'
@@ -294,7 +295,7 @@ function DifficultyPicker() {
   )
 }
 
-function BossPicker({ best, onPick, onBack }: { best: Best; onPick: (id: BossId) => void; onBack: () => void }) {
+function BossPicker({ best, onPick, onPreview, onBack }: { best: Best; onPick: (id: BossId) => void; onPreview: (id: BossId) => void; onBack: () => void }) {
   return (
     <div className="kb-bosses">
       <p className="kb-poster__wanted">Pilih buronan</p>
@@ -303,7 +304,7 @@ function BossPicker({ best, onPick, onBack }: { best: Best; onPick: (id: BossId)
           const record = best.bosses?.[id]
           return (
             <li key={id}>
-              <button type="button" className={`kb-boss-card kb-boss-card--${id}`} onClick={() => onPick(id)} autoFocus={i === 0}>
+              <button type="button" className={`kb-boss-card kb-boss-card--${id}`} onClick={() => onPick(id)} onPointerEnter={() => onPreview(id)} onFocus={() => onPreview(id)} autoFocus={i === 0}>
                 <span className="kb-boss-card__name">{BOSSES[id].name}</span>
                 <span className="kb-boss-card__title">{BOSSES[id].title}</span>
                 <span className="kb-boss-card__hint">{BOSSES[id].hint}</span>
@@ -331,23 +332,20 @@ function BossPicker({ best, onPick, onBack }: { best: Best; onPick: (id: BossId)
 
 function Home({ nav, best, onStart, onGuide, onSettings }: { nav: ReactNode; best: Best; onStart: (mode: Mode, bossId?: BossId) => void; onGuide: () => void; onSettings: () => void }) {
   const [picking, setPicking] = useState(false)
+  /** Buronan yang sedang disorot di daftar; latar beranda menampilkan bos itu. */
+  const [preview, setPreview] = useState<BossId | null>(null)
+  const posterRef = useRef<HTMLElement>(null)
   const caught = BOSS_IDS.filter((id) => best.bosses?.[id]?.wins).length
   return (
     <main className="kb-home">
-      <div className="kb-home__scene" aria-hidden="true">
-        <span className="kb-home__sun" />
-        <span className="kb-home__mesa kb-home__mesa--far" />
-        <span className="kb-home__mesa" />
-        <span className="kb-home__tumble" />
-        <span className="kb-home__tumble kb-home__tumble--late" />
-      </div>
+      <HomeShowdown posterRef={posterRef} focus={picking ? preview : null} />
       {nav}
       <div className="home__tools">
         <MusicSlot />
       </div>
-      <section className="kb-poster" aria-labelledby="kb-title">
+      <section ref={posterRef} className="kb-poster" aria-labelledby="kb-title">
         {picking ? (
-          <BossPicker best={best} onPick={(id) => onStart('boss', id)} onBack={() => setPicking(false)} />
+          <BossPicker best={best} onPreview={setPreview} onPick={(id) => onStart('boss', id)} onBack={() => setPicking(false)} />
         ) : (
           <>
             <p className="kb-poster__wanted">Dicari: yang masih hidup</p>

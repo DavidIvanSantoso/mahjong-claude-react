@@ -367,7 +367,7 @@ function drawBarrel(ctx: CanvasRenderingContext2D, h: Extract<Hazard, { kind: 'b
  * menghadap layar (bawah). Kaki kuda berlari saat bergerak. Bintang emas bercahaya di pelana = titik
  * yang bisa terkena (hitbox).
  */
-function drawRider(ctx: CanvasRenderingContext2D, x: number, y: number, view: 'side' | 'up' | 'down', flip: boolean, moving: boolean, clock: number) {
+export function drawRider(ctx: CanvasRenderingContext2D, x: number, y: number, view: 'side' | 'up' | 'down', flip: boolean, moving: boolean, clock: number) {
   const gallop = moving ? clock * 16 : 0
   const bob = moving ? Math.abs(Math.sin(gallop)) * -2 : Math.sin(clock * 2) * 0.6
   const horse = '#8a5a34'
@@ -560,7 +560,7 @@ function drawRider(ctx: CanvasRenderingContext2D, x: number, y: number, view: 's
 
 // ---------- Proyektil ----------
 
-function drawShot(ctx: CanvasRenderingContext2D, shot: Shot) {
+export function drawShot(ctx: CanvasRenderingContext2D, shot: Shot) {
   switch (shot.kind) {
     case 'bullet': {
       // Peluru kuningan memanjang searah gerak, dengan jejak asap tipis
@@ -1113,7 +1113,7 @@ function rope(ctx: CanvasRenderingContext2D, ax: number, ay: number, bx: number,
 // ---------- Bos ----------
 
 /** Si Mata Elang: koboi bertopi lebar dengan ponco merah anggur. */
-function drawElang(ctx: CanvasRenderingContext2D, boss: Boss, clock: number) {
+export function drawElang(ctx: CanvasRenderingContext2D, boss: Boss, clock: number) {
   const rage = boss.act
   // Ponco bergerak tertiup angin
   const sway = Math.sin(clock * 2) * 3
@@ -1205,7 +1205,7 @@ function drawGunArm(ctx: CanvasRenderingContext2D, boss: Boss, sleeve: string) {
 }
 
 /** Bocah Dinamit: anak bertopi tambang dengan lampu, bandana, dan karung dinamit. */
-function drawDinamit(ctx: CanvasRenderingContext2D, boss: Boss, clock: number) {
+export function drawDinamit(ctx: CanvasRenderingContext2D, boss: Boss, clock: number) {
   const hop = Math.abs(Math.sin(clock * 5)) * 3
   ctx.translate(0, -hop)
   // Karung dinamit di punggung
@@ -1287,7 +1287,7 @@ function drawDinamit(ctx: CanvasRenderingContext2D, boss: Boss, clock: number) {
 }
 
 /** Hantu Masinis: masinis tembus pandang bertopi kereta, dengan lentera hijau dan lokomotif hantu di belakang. */
-function drawMasinis(ctx: CanvasRenderingContext2D, boss: Boss, clock: number) {
+export function drawMasinis(ctx: CanvasRenderingContext2D, boss: Boss, clock: number) {
   const float = Math.sin(clock * 1.8) * 4
   ctx.translate(0, float)
   ctx.globalAlpha *= 0.85

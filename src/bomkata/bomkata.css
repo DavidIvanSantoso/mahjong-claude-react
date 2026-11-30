@@ -121,10 +121,6 @@
   color: var(--bk-text);
 }
 
-:root[data-game='bomkata'] .game-nav__item--active {
-  color: var(--bk-arena);
-}
-
 :root[data-game='bomkata'] .home__credit strong {
   color: var(--bk-yellow);
 }

@@ -2,7 +2,7 @@
 
 Game mahjong 2D untuk 2–4 pemain, dibuat dengan React dan TypeScript. Bisa dimainkan bergantian di satu perangkat, atau online lewat room (PeerJS) dengan tiap pemain di perangkatnya sendiri.
 
-Situs yang sama juga memuat game kartu **UNO** (online, 2–6 pemain; [bagian 11](#11-game-uno)) **Capsa** (online, 2–4 pemain; [bagian 12](#12-game-capsa)), **KA-BOOM!** (online, 2–8 pemain; [bagian 13](#13-game-ka-boom)), **Armada Royale** (online, 2–6 pemain; [bagian 14](#14-game-armada-royale)), **ASBUN** (online, 4–10 pemain; [bagian 15](#15-game-asbun)), game mengetik **PALUNG** (1 pemain; [bagian 16](#16-game-palung)), balapan labirin **LABIRIN** (online, 2–8 pemain; [bagian 17](#17-game-labirin)), dan game menghindar peluru **KOBOI** (1 pemain; [bagian 18](#18-game-koboi)), dan platformer **Kingdom of Ash** (online 2–6 pemain atau lawan bot; [bagian 19](#19-game-kingdom-of-ash)). Navbar di pojok kiri atas homescreen dipakai untuk berpindah game.
+Situs yang sama juga memuat game kartu **UNO** (online, 2–6 pemain; [bagian 11](#11-game-uno)) **Capsa** (online, 2–4 pemain; [bagian 12](#12-game-capsa)), **KA-BOOM!** (online, 2–8 pemain; [bagian 13](#13-game-ka-boom)), **Armada Royale** (online, 2–6 pemain; [bagian 14](#14-game-armada-royale)), **ASBUN** (online, 4–10 pemain; [bagian 15](#15-game-asbun)), game mengetik **PALUNG** (1 pemain; [bagian 16](#16-game-palung)), balapan labirin **LABIRIN** (online, 2–8 pemain; [bagian 17](#17-game-labirin)), dan game menghindar peluru **KOBOI** (1 pemain; [bagian 18](#18-game-koboi)), dan platformer **Kingdom of Ash** (online 2–6 pemain atau lawan bot; [bagian 19](#19-game-kingdom-of-ash)). Menu mesin gacha di pojok kiri atas homescreen dipakai untuk berpindah game.
 
 - Situs: https://davidivansantoso.github.io/mahjong-claude-react/
 - Repo: https://github.com/DavidIvanSantoso/mahjong-claude-react
@@ -68,8 +68,8 @@ Palet warna: `#F6E2E9` (merah muda), `#FEFAF3` (krem), `#B8CFB3` (hijau muda), `
 ```
 src/
   main.tsx                 Titik masuk React
-  App.tsx                  Memilih game (navbar) lalu layar: menu, game lokal, host, atau tamu
-  index.css                Semua gaya mahjong dan navbar game
+  App.tsx                  Memilih game (menu gacha) lalu layar: menu, game lokal, host, atau tamu
+  index.css                Semua gaya mahjong dan tombol pemilih game
   game/                    Logika permainan, tanpa React dan tanpa jaringan
     tiles.ts               Jenis ubin, membuat dan mengocok dinding, nama ubin
     rules.ts               Cek menang, pong/kong, pilihan chi
@@ -85,7 +85,11 @@ src/
     Seat.tsx               Satu kursi: tangan, set terbuka, bunga, buangan
     TileView.tsx           Gambar satu ubin (muka atau telungkup)
     OnlineGame.tsx         Lobi room dan pembungkus meja untuk mode online
-    GameNav.tsx            Navbar pemilih game (Mahjong / UNO / Capsa / KA-BOOM! / Armada / ASBUN / PALUNG) di homescreen
+    GameNav.tsx            Tombol pemilih game di homescreen
+    GachaMenu.tsx          Menu mesin gacha: pilih kapsul, putar tuas, kapsul terbuka (gaya: gacha.css)
+    gachaBalls.ts          Fisika kapsul di kubah mesin
+    GameIcon.tsx           Ikon game
+    games.ts               Daftar game: nama, ikon, warna, jumlah pemain, keterangan
   net/                     Mode online
     online.ts              Bentuk pesan, kode room, penyaringan state per pemain
     rooms.ts               Kelas HostRoom dan GuestRoom, plus hook React-nya
@@ -242,6 +246,8 @@ Di kanan ada pita ubin putih yang diputar 45°. Animasinya memakai GSAP:
 - Semua animasi dibungkus `gsap.context` supaya dibersihkan saat pindah layar, dan dimatikan untuk pengguna yang mengaktifkan "kurangi gerakan".
 
 Link undangan room (`?room=KODE`) melewati homescreen dan langsung membuka menu Online.
+
+**Pemilih game** (`GameNav.tsx`, `GachaMenu.tsx`) adalah satu tombol di pojok kiri atas beranda tiap game. Tombol itu membuka **mesin gacha**: tiap game adalah satu kapsul di kubah kaca dengan fisika sendiri (`gachaBalls.ts`). Scroll, seret, atau panah mengaduk isi kubah dan mengangkat kapsul berikutnya ke depan; judul, keterangan, dan jumlah pemainnya tampil di sebelah mesin (di bawahnya pada layar tegak). Klik kapsul lain untuk memilihnya. Tuas (klik atau putar searah jarum jam ≥100°), kapsul terpilih, tombol Putar & buka, atau Enter mengeluarkan kapsul lewat lubang; kapsul terbuka lalu gamenya dibuka (±4 detik, klik atau Enter lagi untuk melewati): warna game membanjiri layar, keping ikonnya naik dari cangkang, lalu judulnya muncul. Tombol **Acak** memilihkan game selain yang sedang dibuka; semua kapsul menjadi kapsul misteri emas dan isinya baru terlihat saat terbuka (±5,5 detik). Game yang sedang dibuka bertanda putus-putus; memilihnya hanya menutup menu. Esc membatalkan, termasuk saat kapsul sedang keluar. Menambah game cukup menambah entri di `games.ts`: ukuran kapsul menyesuaikan jumlahnya. `prefers-reduced-motion` meniadakan animasinya.
 
 Di pojok kanan bawah (di HP: kartu kecil di tengah bawah) ada kredit "Created by David Ivan", dan di bawah tulisan itu tautan sosial berbentuk ubin kecil berikon, yang membuka profil di tab baru. Daftarnya ada di konstanta `SOCIALS` di `HomeScreen.tsx`; entri dengan `url` kosong tidak ditampilkan. Ikonnya adalah path SVG dari Bootstrap Icons yang disalin ke `socialIcons.ts`, tanpa menambah dependensi.
 
@@ -1326,7 +1332,7 @@ Dibuat dari brief `western_soul_claude_implementation_prompt.md`, disesuaikan de
 
 ### Alur dan mode
 
-1. **Beranda** bergaya poster buronan di latar senja gurun: pilihan **tingkat kesulitan**, Bertahan, Duel Bos (lalu pilih buronan), rekor (localStorage `koboi-best`: skor bertahan, dan per bos jumlah menang, waktu tercepat, tingkat tertinggi), Cara main, Pengaturan.
+1. **Beranda** bergaya poster buronan di atas **baku tembak yang benar-benar berjalan** (`HomeShowdown.tsx`): koboi yang dikendalikan komputer menghindar, dash, memungut peluru emas, menendang dinamit, menembak saat bos mengisi ulang, dan memakai Mata Elang; ketiga bos bergantian dengan latar kota, tambang, dan stasiun. Kecepatan serangan mengikuti tingkat kesulitan terpilih, dan bos yang disorot di Pilih Buronan langsung tampil di latar. Simulasinya ringkas dan terpisah dari `engine.ts`, tetapi tokoh dan pelurunya memakai fungsi gambar `render.ts`. Di layar sempit adegan pindah ke bawah poster; `prefers-reduced-motion` menampilkan gambar diam. Isi poster: pilihan **tingkat kesulitan**, Bertahan, Duel Bos (lalu pilih buronan), rekor (localStorage `koboi-best`: skor bertahan, dan per bos jumlah menang, waktu tercepat, tingkat tertinggi), Cara main, Pengaturan.
 2. **Hitung mundur** singkat, lalu serangan dimulai.
 3. **Bertahan:** gelombang tanpa akhir. Gelombang 1–12 memperkenalkan satu pola baru per gelombang (Kipas Revolver → Semak Gulung → Dinamit → Tanda Buronan → Peluru Pantul → Banteng Seruduk → Duri Kaktus → Tong Mesiu → Badai Debu → Kereta Hantu → Sabetan Laso → Putaran Peluru), masing-masing sendirian dulu. Setelah itu 3 pola per gelombang, bergantian satu-satu dan dua bersamaan; mulai gelombang 15 selalu 4 pola dengan dua bersamaan. **Tiap 5 gelombang muncul bos mini** bergiliran (Bocah Dinamit → Si Mata Elang → Hantu Masinis, lalu berulang lebih ganas): nyali 40–80% bos penuh (naik dengan gelombang), tanpa tembakan terakhir dan duel penentuan. Mengalahkannya = bonus 1.500 (naik 50% tiap bos berikutnya) dan +2 nyawa, lalu gelombang berlanjut.
 4. **Duel Bos:** pilih salah satu dari tiga buronan (lihat *Pertarungan bos*). Tiap bos punya 3 babak; saat nyali habis ia melepas tembakan terakhir lalu duel penentuan.
@@ -1456,6 +1462,7 @@ src/koboi/
   render.ts        Kanvas: arena, koboi berkuda, peluru, tanda bahaya, kereta, banteng, bos, HUD
   sfx.ts           Efek suara Web Audio
   settings.ts      Pengaturan tersimpan (volume, getaran, kilatan, dash, debug, tingkat kesulitan)
+  HomeShowdown.tsx Latar beranda: baku tembak otomatis melawan tiga bos
   KoboiGame.tsx    Kanvas, loop, keyboard, menu jeda
   KoboiApp.tsx     Beranda, cara main, pengaturan, poster hasil, rekor, tema
   koboi.css        Semua gaya KOBOI

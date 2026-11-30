@@ -135,10 +135,6 @@
   color: var(--ar-text);
 }
 
-:root[data-game='armada'] .game-nav__item--active {
-  color: var(--ar-sea);
-}
-
 :root[data-game='armada'] .home__credit strong {
   color: var(--ar-accent);
 }

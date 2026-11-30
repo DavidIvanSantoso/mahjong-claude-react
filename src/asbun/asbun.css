@@ -84,10 +84,6 @@
   color: var(--as-paper);
 }
 
-:root[data-game='asbun'] .game-nav__item--active {
-  color: var(--as-ink);
-}
-
 :root[data-game='asbun'] .home__credit strong {
   color: var(--as-gold);
 }

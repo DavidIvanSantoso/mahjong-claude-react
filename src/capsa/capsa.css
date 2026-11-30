@@ -78,11 +78,7 @@
   color: var(--cp-text);
 }
 
-:root[data-game='capsa'] .game-nav__item--active {
-  color: var(--cp-bg);
-}
-
-:root[data-game='capsa'] .game-nav__item:hover:not(.game-nav__item--active) {
+:root[data-game='capsa'] .game-nav__item:hover {
   background: rgb(255 255 255 / 8%);
 }
 

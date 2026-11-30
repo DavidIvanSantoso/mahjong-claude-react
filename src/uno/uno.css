@@ -59,7 +59,7 @@
   color: var(--on-page);
 }
 
-:root[data-game='uno'] .game-nav__item:hover:not(.game-nav__item--active) {
+:root[data-game='uno'] .game-nav__item:hover {
   background: rgb(255 255 255 / 10%);
 }
 

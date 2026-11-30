@@ -462,7 +462,7 @@ p {
   box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
 }
 
-/* Navbar pemilih game di pojok kiri atas homescreen, berbentuk sama dengan kotak tombol di kanan */
+/* Tombol pemilih game di pojok kiri atas homescreen, berbentuk sama dengan kotak tombol di kanan */
 .game-nav {
   position: absolute;
   top: clamp(12px, 3vh, 28px);
@@ -499,14 +499,8 @@ p {
   height: 16px;
 }
 
-.game-nav__item:hover:not(.game-nav__item--active) {
+.game-nav__item:hover {
   background: var(--line);
-}
-
-.game-nav__item--active {
-  color: var(--on-green);
-  background: var(--btn-bg);
-  cursor: default;
 }
 
 .game-nav__item:focus-visible {
@@ -520,71 +514,30 @@ p {
   box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
 }
 
-:root[data-theme='hk'] .game-nav__item:not(.game-nav__item--active) {
+:root[data-theme='hk'] .game-nav__item {
   color: var(--on-page);
 }
 
-:root[data-theme='hk'] .game-nav__item:hover:not(.game-nav__item--active) {
+:root[data-theme='hk'] .game-nav__item:hover {
   background: rgb(255 255 255 / 10%);
 }
 
-/*
- * Layar sempit (≤1340px): navbar hanya menampilkan ikon supaya kesepuluh game tidak bertabrakan dengan
- * tombol di kanan; nama game tetap terbaca pembaca layar dan muncul sebagai tooltip.
- */
-@media (max-width: 1340px) {
+.game-nav__capsule {
+  opacity: 0.6;
+  transition: rotate 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.game-nav__item:hover .game-nav__capsule {
+  rotate: 180deg;
+}
+
+@media (max-width: 560px) {
   .game-nav {
     left: 12px;
   }
 
   .game-nav__item {
-    padding: 8px 10px;
-  }
-
-  .game-nav__item svg {
-    display: block;
-  }
-
-  .game-nav__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
-/* Ponsel sempit: ikon lebih kecil dan rapat supaya kesepuluh game tetap muat di samping tombol kanan */
-@media (max-width: 560px) {
-  /* Beranda mahjong punya tiga tombol di kanan: diturunkan ke bawah navbar supaya tidak bertabrakan. */
-  :root:not([data-game]) .home__tools {
-    top: 68px;
-  }
-
-  .game-nav {
-    gap: 0;
-    padding: 4px;
-  }
-
-  .game-nav__item {
-    padding: 6px;
-  }
-
-  .game-nav__item svg {
-    width: 14px;
-    height: 14px;
-  }
-}
-
-@media (max-width: 360px) {
-  .game-nav__item {
-    padding: 3px;
-  }
-
-  .game-nav__item svg {
-    width: 13px;
-    height: 13px;
+    min-height: 44px;
   }
 }
 
