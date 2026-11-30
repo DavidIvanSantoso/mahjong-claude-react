@@ -11,6 +11,7 @@ import './asbun/asbun.css'
 import './palung/palung.css'
 import './labirin/labirin.css'
 import './koboi/koboi.css'
+import './ash/ash.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

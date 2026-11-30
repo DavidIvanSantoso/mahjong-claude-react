@@ -529,10 +529,10 @@ p {
 }
 
 /*
- * Layar sempit (≤1240px): navbar hanya menampilkan ikon supaya kesembilan game tidak bertabrakan dengan
+ * Layar sempit (≤1340px): navbar hanya menampilkan ikon supaya kesepuluh game tidak bertabrakan dengan
  * tombol di kanan; nama game tetap terbaca pembaca layar dan muncul sebagai tooltip.
  */
-@media (max-width: 1240px) {
+@media (max-width: 1340px) {
   .game-nav {
     left: 12px;
   }
@@ -555,8 +555,13 @@ p {
   }
 }
 
-/* Ponsel sempit: ikon lebih kecil dan rapat supaya keenam game tetap muat di samping tombol kanan */
-@media (max-width: 400px) {
+/* Ponsel sempit: ikon lebih kecil dan rapat supaya kesepuluh game tetap muat di samping tombol kanan */
+@media (max-width: 560px) {
+  /* Beranda mahjong punya tiga tombol di kanan: diturunkan ke bawah navbar supaya tidak bertabrakan. */
+  :root:not([data-game]) .home__tools {
+    top: 68px;
+  }
+
   .game-nav {
     gap: 0;
     padding: 4px;

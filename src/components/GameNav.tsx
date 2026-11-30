@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 
-export type GameId = 'mahjong' | 'uno' | 'capsa' | 'bomkata' | 'armada' | 'asbun' | 'palung' | 'labirin' | 'koboi'
+export type GameId = 'mahjong' | 'uno' | 'capsa' | 'bomkata' | 'armada' | 'asbun' | 'palung' | 'labirin' | 'koboi' | 'ash'
 
 const GAMES: { id: GameId; label: string; icon: string }[] = [
   // Ubin tegak dengan lingkaran (ubin bulat)
@@ -56,6 +56,12 @@ const GAMES: { id: GameId; label: string; icon: string }[] = [
     id: 'koboi',
     label: 'KOBOI',
     icon: 'M5 3.5c1-.8 1.7.6 3 .6s2-1.4 3-.6c.8.6 1 3 1 5H4c0-2 .2-4.4 1-5ZM1 9.5c1 .9 3.6 1.5 7 1.5s6-.6 7-1.5c.3 1.6-2.5 3-7 3s-7.3-1.4-7-3Z',
+  },
+  // Menara kastel di atas lava
+  {
+    id: 'ash',
+    label: 'ASH',
+    icon: 'M3 1h2.5v2h1.3V1h2.4v2h1.3V1H13v9H9.5V7.5a1.5 1.5 0 0 0-3 0V10H3ZM1 11.5c1.2-1 2.3-1 3.5 0s2.3 1 3.5 0 2.3-1 3.5 0 2.3 1 3.5 0V15H1Z',
   },
 ]
 

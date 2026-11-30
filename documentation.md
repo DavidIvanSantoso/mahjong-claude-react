@@ -2,7 +2,7 @@
 
 Game mahjong 2D untuk 2–4 pemain, dibuat dengan React dan TypeScript. Bisa dimainkan bergantian di satu perangkat, atau online lewat room (PeerJS) dengan tiap pemain di perangkatnya sendiri.
 
-Situs yang sama juga memuat game kartu **UNO** (online, 2–6 pemain; [bagian 11](#11-game-uno)) **Capsa** (online, 2–4 pemain; [bagian 12](#12-game-capsa)), **KA-BOOM!** (online, 2–8 pemain; [bagian 13](#13-game-ka-boom)), **Armada Royale** (online, 2–6 pemain; [bagian 14](#14-game-armada-royale)), **ASBUN** (online, 4–10 pemain; [bagian 15](#15-game-asbun)), game mengetik **PALUNG** (1 pemain; [bagian 16](#16-game-palung)), balapan labirin **LABIRIN** (online, 2–8 pemain; [bagian 17](#17-game-labirin)), dan game menghindar peluru **KOBOI** (1 pemain; [bagian 18](#18-game-koboi)). Navbar di pojok kiri atas homescreen dipakai untuk berpindah game.
+Situs yang sama juga memuat game kartu **UNO** (online, 2–6 pemain; [bagian 11](#11-game-uno)) **Capsa** (online, 2–4 pemain; [bagian 12](#12-game-capsa)), **KA-BOOM!** (online, 2–8 pemain; [bagian 13](#13-game-ka-boom)), **Armada Royale** (online, 2–6 pemain; [bagian 14](#14-game-armada-royale)), **ASBUN** (online, 4–10 pemain; [bagian 15](#15-game-asbun)), game mengetik **PALUNG** (1 pemain; [bagian 16](#16-game-palung)), balapan labirin **LABIRIN** (online, 2–8 pemain; [bagian 17](#17-game-labirin)), dan game menghindar peluru **KOBOI** (1 pemain; [bagian 18](#18-game-koboi)), dan platformer **Kingdom of Ash** (online 2–6 pemain atau lawan bot; [bagian 19](#19-game-kingdom-of-ash)). Navbar di pojok kiri atas homescreen dipakai untuk berpindah game.
 
 - Situs: https://davidivansantoso.github.io/mahjong-claude-react/
 - Repo: https://github.com/DavidIvanSantoso/mahjong-claude-react
@@ -27,6 +27,7 @@ Situs yang sama juga memuat game kartu **UNO** (online, 2–6 pemain; [bagian 11
 16. [Game PALUNG](#16-game-palung)
 17. [Game LABIRIN](#17-game-labirin)
 18. [Game KOBOI](#18-game-koboi)
+19. [Game Kingdom of Ash](#19-game-kingdom-of-ash)
 
 ---
 
@@ -96,6 +97,7 @@ src/
   palung/                  Game PALUNG (lihat bagian 16)
   labirin/                 Game LABIRIN (lihat bagian 17)
   koboi/                   Game KOBOI (lihat bagian 18)
+  ash/                     Game Kingdom of Ash (lihat bagian 19)
 public/words/id/           Kamus kata KA-BOOM! (JSON)
 public/asbun/              Kamus pasangan kata ASBUN (JSON)
 .github/workflows/deploy.yml   Build dan deploy otomatis ke GitHub Pages
@@ -453,6 +455,7 @@ GitHub Pages hanya menyajikan file statis, dan itu cukup: aplikasi ini tidak pun
 - Mahjong adalah permainan tradisional; aturan dan namanya tidak dimiliki pihak mana pun.
 - UNO adalah merek dagang Mattel. Game UNO di sini adalah projek penggemar non-komersial; kartunya digambar dengan CSS, tanpa aset gambar resmi.
 - Armada Royale memakai konsep tembak-tembakan kapal di papan berpetak, permainan kertas-pensil lama yang aturannya tidak dimiliki siapa pun. Nama "Battleship" (merek dagang Hasbro) tidak dipakai. Semua gambarnya pixel art yang digambar di kode (`src/armada/Pixel.tsx`), efek suaranya dibuat dengan Web Audio, dan fontnya (Press Start 2P, VT323; dimuat dari Google Fonts, sama dengan KA-BOOM!) berlisensi SIL Open Font License.
+- Kingdom of Ash: karakter, gambar, dan efek suaranya dibuat di kode (`src/ash/art.ts`, `sfx.ts`), tanpa aset game lain; fontnya (Pirata One, Alegreya Sans; dari Google Fonts) berlisensi SIL Open Font License.
 - KOBOI memakai mekanik menghindar peluru dalam kotak arena (genre *bullet hell*, terinspirasi Undertale) dengan identitas Wild West sendiri; tidak ada karakter, gambar, musik, dialog, atau pola serangan Undertale yang dipakai. Semua gambar dan suara dibuat di kode (`src/koboi/render.ts`, `sfx.ts`); fontnya (Rye, Space Grotesk; dari Google Fonts) berlisensi SIL Open Font License.
 - ASBUN terinspirasi dari permainan Under Cover (Yanstar Studio OU); kreditnya ditampilkan di tepi kiri layar desktop dan di beranda ASBUN pada layar sempit (`INSPIRED_BY` di `AsbunApp.tsx`). ASBUN memakai mekanik permainan pesta tebak kata dengan peran rahasia (genre *social deduction*). Nama peran, teks, dan kamus pasangan katanya ditulis sendiri untuk projek ini. Fontnya (Cormorant Garamond, DM Sans, Allura; dimuat dari Google Fonts) berlisensi SIL Open Font License. Ikon dan favicon digambar di kode (`src/asbun/Icons.tsx`, `src/assets/asbun-favicon.svg`).
 - LABIRIN adalah balapan labirin biasa (genre umum). Labirin, gambar, dan efek suaranya dibuat di kode (`src/labirin/maze.ts`, `render.ts`, `sfx.ts`); fontnya (Rubik, Rubik Mono One; dari Google Fonts) berlisensi SIL Open Font License.
@@ -1457,4 +1460,85 @@ src/koboi/
   KoboiApp.tsx     Beranda, cara main, pengaturan, poster hasil, rekor, tema
   koboi.css        Semua gaya KOBOI
 src/assets/koboi-favicon.svg
+```
+
+## 19. Game Kingdom of Ash
+
+Platformer vertikal bertahan hidup untuk 2–6 pemain (online, bisa ditambah bot) atau sendirian. Lava naik dari bawah reruntuhan kerajaan; yang menyentuhnya gugur, dan pemain terakhir yang hidup menang. Dibuat dari `kingdom_of_ash_game_design.md`.
+
+### Adaptasi dari dokumen desain
+
+| Dokumen | Di projek ini | Alasan |
+|---|---|---|
+| Phaser 3 + Arcade Physics | Simulasi TypeScript murni (`sim.ts`) + Canvas | Pola LABIRIN/KOBOI; tanpa dependensi baru; simulasi yang sama dipakai host, prediksi tamu, bot, dan tes |
+| Zustand, `src/app`, `src/pages` | Satu folder `src/ash/` | Struktur projek yang sudah ada |
+| Lompat −520, jarak lapisan 110–170 | Lompat −640, jarak 100–150 | Dengan gravitasi 1100, lompatan 520 hanya setinggi 123 px sehingga banyak lapisan mustahil dicapai |
+| Lebar dunia 1800 | 1440 | Pemain lebih sering bertemu |
+| Lava 25–75 px/s | Mulai 38 px/s, terus dipercepat, dan mengejar median pemain | 75 px/s lebih lambat dari laju memanjat, jadi permainan tidak pernah berakhir |
+| Kamera mengikuti pemain tertinggi | Sama, tetapi pemain sendiri selalu terlihat | Tanpa itu pemain yang tertinggal bermain tanpa melihat dirinya |
+| Pesan terpisah per kejadian | Kejadian dikirim di dalam `state` | Salurannya andal dan berurutan; satu jalur lebih sederhana |
+| Tanpa kontrol sentuh di MVP | Ada | Sama seperti game lain di situs |
+
+Dikembangkan dari dokumen: semua 11 power-up (termasuk yang ditunda di MVP), mode Lawan Bot dan Pendakian, bot di room online, 4 wilayah, bencana, dan injakan kepala.
+
+### Aturan
+
+- **Platform:** batu, es (licin), retak (runtuh 1,5 detik setelah diinjak), gaib (3,4 detik ada, 1,6 detik hilang), genderang (memantulkan), besi gantung (jatuh 0,5 detik setelah diinjak). Semua satu arah: bisa ditembus dari bawah. Peluang tipe berubah per wilayah (`MIX`).
+- **Wilayah** tiap 22 lapisan: Gerbang Runtuh, Gua Kristal, Katedral Sunyi, Menara Takhta.
+- **Makin tinggi makin sulit** (`hardness`, naik dari lapisan 5 sampai penuh di lapisan 80, ±1.000 m): jarak lapisan +14 px, lebar platform sampai ×0,62, platform biasa di luar rute aman makin sering jadi retak/besi gantung, retak 1,5 → 0,75 detik, jeda jatuh 0,5 → 0,22 detik, duri makin banyak.
+- **Duri** (`SPIKE`) mulai lapisan 7 (±90 m) di satu sisi platform: tetap, atau keluar-masuk mulai lapisan 16 (1,7 detik keluar, 1,5 detik masuk, mengintip 0,5 detik sebelumnya). Kena = terpental, pusing 0,4 detik, lalu kebal duri 1 detik; Perisai menahannya. Rata-rata 19% platform di lapisan 7–29, 29% di 30–59, 43% di 60–99. Rute aman divalidasi hanya dengan bagian yang bebas duri (`clear`).
+- **Lava:** 38 px/s di awal, naik bertahap ke 98 px/s pada detik ke-100, lalu +0,4 px/s tiap detik. Mengejar dua tahap: mulai 430 px dan 640 px di bawah median pemain hidup.
+- **Power-up** (bawa satu): Lompat Ganda, Lari Kilat, Tinta Kutukan, Gelombang Kejut, Perisai, Lompat Darurat, Kait Rantai, Kulit Pisang, Tarikan Gaib, Jubah Bayangan, Beku Lava.
+- **Bencana** mulai detik ke-18, jaraknya 20 detik lalu makin rapat sampai 11 detik, kekuatannya naik 10% tiap kali (maks ×1,7), dengan peringatan 2,5 detik: letupan lava (×2,2), hujan meteor, badai abu (angin mendorong pemain di udara). Tiap tiga bencana memuat ketiga jenis.
+- **Injak kepala** lawan: pelaku memantul, korban pusing sebentar dan terdorong turun. Perisai menahannya.
+- **Jatuhkan** dihitung untuk penyerang kalau korban gugur dalam 4 detik. Gugur di langkah yang sama = peringkat sama (bisa seri).
+
+### Pembuatan dunia (`world.ts`)
+
+Tiap lapisan dibuat dari seed + nomor lapisan, jadi hasilnya sama di semua perangkat. Dua rute (kiri dan kanan) selalu diteruskan ke platform yang terjangkau lompatan normal (`canReach`, dengan cadangan 20%) dan selalu batu atau es. Maksimal 10 percobaan per lapisan, lalu tata letak cadangan. Keadaan platform dinamis dihitung dari langkah sekarang dan kapan ia diinjak (`solid`, `topAt`).
+
+### Jaringan (`net.ts`)
+
+Bintang dengan host berwenang lewat PeerJS, memakai `net/ice.ts` (STUN/TURN lihat bagian 8). Tamu hanya mengirim tombol per langkah; host menjalankannya dengan batas jam host. Simulasi 60 langkah/detik, input ±30/detik, `state` 20/detik. Tamu memprediksi diri sendiri lalu mengulang input yang belum diakui; pemain lain diinterpolasi 110 ms. Tamu terputus = gugur, host hilang = pertandingan berakhir. Setelah pertandingan, tamu yang menyambung ulang dari tab yang sama kembali ke kursinya.
+
+### Hasil pengujian
+
+| Uji | Hasil |
+|---|---|
+| 1.000 seed, 112.662 lapisan: dua rute terjangkau, permanen, dan bebas duri | Semua lolos, 0 cadangan terpakai |
+| Seed sama, urutan pembuatan berbeda | Dunia identik |
+| Kait Rantai mendarat di target | 399 dari 399 |
+| Lama pertandingan bot (median, 6 bot) | Mudah 1:32, Sedang 1:46, Sulit 1:47 (sengaja di bawah target dokumen 3–6 menit supaya lebih menegangkan) |
+| Online 6 pemain (6 browser terpisah di satu komputer), pemain ke-7 | Berjalan; ke-7 ditolak |
+| Pesan palsu (input masa depan, pertandingan salah, tipe salah) | Diabaikan |
+| Tamu menutup tab, Main lagi, host menutup tab | Gugur; dunia dan keadaan baru; layar "koneksi ke host terputus" |
+| FPS di desktop | 59–60 |
+
+### Batasan
+
+- Keseimbangan diuji dengan bot; pemain manusia masih perlu mencoba (angkanya di `config.ts`).
+- Belum diuji lewat internet berlatensi tinggi atau di HP sungguhan.
+- Tab host yang lama di latar belakang membuat pertandingan tersendat (timer browser diperlambat).
+- Tidak bisa bergabung di tengah pertandingan, dan tidak ada pindah host.
+
+### Struktur folder
+
+```
+src/ash/
+  config.ts       Semua angka: gerak, platform, lava, bencana, power-up, karakter, bot
+  world.ts        Dunia dari seed, validasi jangkauan, keadaan platform, jadwal bencana
+  sim.ts          Gerak satu pemain per langkah (dipakai host, tamu, bot)
+  bot.ts          Lawan komputer
+  match.ts        Pertandingan berwenang: lava, power-up, serangan, eliminasi, peringkat
+  frame.ts        Data satu frame, interpolasi, permainan lokal
+  net.ts          HostRoom/GuestRoom (PeerJS) dan hook React
+  art.ts          Seni piksel: karakter, platform, ikon, latar
+  render.ts       Kamera, gambar, partikel, label
+  sfx.ts          Efek suara Web Audio
+  settings.ts     Pengaturan dan rekor
+  GameView.tsx    Kanvas, tombol, HUD, menonton
+  HomeScene.tsx   Latar beranda (pertandingan bot)
+  AshApp.tsx      Beranda, persiapan, lobi, hasil, panduan
+  ash.css         Semua gaya
+src/assets/ash-favicon.svg
 ```
