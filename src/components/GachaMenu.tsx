@@ -23,7 +23,7 @@ const DRAG_SLOP = 6
 /** Tuas yang diputar tangan sejauh ini (derajat) mengeluarkan kapsul. */
 const CRANK = 100
 /** Kapsul misteri (tombol Acak): warnanya sama semua supaya isinya baru ketahuan saat terbuka. */
-const MYSTERY = '#f2c24b'
+const MYSTERY = '#d6cfe6'
 const CONFETTI = 28
 
 const wrap = (i: number) => ((i % COUNT) + COUNT) % COUNT
